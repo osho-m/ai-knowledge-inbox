@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "tsx watch server/src/index.ts",
-    "dev:client": "vite --host 127.0.0.1",
+    "dev:client": "npm run dev --workspace client",
     "build": "npm run build --workspace client && npm run build --workspace server",
     "start": "node server/dist/index.js",
     "test": "npm run test --workspace server"
