@@ -74,6 +74,3 @@ server/src/database.ts File-backed persistence and nearest-neighbor scoring
 server/src/index.ts  HTTP boundary, validation, logging, error mapping
 ```
 
-## Production next steps
-
-Add authentication and tenant isolation; SSRF-safe URL fetching (DNS/IP allow/deny rules, redirect limits, response size/type checks); background jobs; model/embedding versioning and re-indexing; rate limits; tracing and metrics; database migrations and backups; evaluation cases for retrieval quality; and a real vector index. Content and logs should also be reviewed for retention and privacy policies before handling sensitive data.
