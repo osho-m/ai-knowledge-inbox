@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/osho-m/ai-knowledge-inbox/actions/workflows/ci.yml/badge.svg)](https://github.com/osho-m/ai-knowledge-inbox/actions/workflows/ci.yml)
 
-A deliberately small, production-shaped RAG application. Save notes or web pages, then ask questions against that saved content. Answers include the retrieved source passages so users can inspect the grounding.
+Save notes or web pages, ask a question and check the passages that came back. You can try the entire flow locally without an API key.
 
 ## Run locally
 
@@ -31,7 +31,9 @@ To use real semantic retrieval and generated answers, put an OpenAI key in `.env
 OPENAI_API_KEY=your_key_here
 ```
 
-Without a key, the app remains usable in an explicit **demo mode**: it uses deterministic hashed token vectors and returns the matching passages rather than pretending to generate an answer. This keeps setup friction low while making the production integration path clear.
+Without a key, demo mode matches words and returns excerpts. If you switch embedding models later, [keep the indexes separate](docs/local-store.md).
+
+If the UI opens but requests fail, try `curl http://localhost:3001/items`. The [Vite proxy](client/vite.config.ts) forwards `/api` to port 3001. If you change `PORT` in `.env`, update the proxy target too and restart both processes.
 
 ## API
 
@@ -50,6 +52,8 @@ curl -X POST http://localhost:3001/query \
 ```
 
 Wait for `201` from `/ingest`, then check `sources` in the query response for the passage mentioning Monday. In demo mode the passage itself is the answer.
+
+See [request limits and errors](docs/request-limits.md) for rejected inputs and [reading a search result](docs/retrieval.md) for repeated or unexpected passages.
 
 ### Endpoint reference
 
@@ -86,7 +90,7 @@ Returns `{ "answer": "...", "sources": [...] }`; returns `409` when there is no 
 
 ### Async and reliability
 
-Ingestion is an asynchronous request pipeline: URL fetch, extraction, OpenAI calls, and database transaction are all awaited and failures become useful HTTP errors. For a small app, waiting for indexing before returning `201` guarantees that a listed item is queryable immediately. For long pages or high traffic, return `202` plus an item/job status, put extraction/embedding work on a durable queue, retry transient failures, and expose polling or SSE progress.
+The server waits for extraction and embedding, then writes the local JSON file before returning `201`. You can query the item immediately. The file has no transaction or locking mechanism, so keep a single API process per store.
 
 Structured JSON request logs use Pino. Request validation is centralized with Zod. Error responses deliberately do not disclose upstream/OpenAI internals on `500`; the full error is present in server logs.
 
