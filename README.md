@@ -37,7 +37,7 @@ Without a key, the app remains usable in an explicit **demo mode**: it uses dete
 
 ### Quickstart
 
-With the development server running, save a note and query it straight away:
+Run these commands in a second terminal while `npm run dev` is running. The first saves a release plan. The second asks when the rollout starts.
 
 ```bash
 curl -X POST http://localhost:3001/ingest \
@@ -49,7 +49,9 @@ curl -X POST http://localhost:3001/query \
   -d '{"question":"When does the staged rollout begin?"}'
 ```
 
-The first request returns `201` once the note is indexed, so its content is immediately available to the second request.
+Wait for `201` from `/ingest`, then check `sources` in the query response for the passage mentioning Monday. In demo mode the passage itself is the answer.
+
+### Endpoint reference
 
 `POST /ingest`
 
@@ -98,4 +100,3 @@ server/src/ingest.ts URL extraction and indexing orchestration
 server/src/database.ts File-backed persistence and nearest-neighbor scoring
 server/src/index.ts  HTTP boundary, validation, logging, error mapping
 ```
-
