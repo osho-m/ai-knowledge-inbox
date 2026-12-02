@@ -1,13 +1,15 @@
 # AI Knowledge Inbox
 
+[![CI](https://github.com/osho-m/ai-knowledge-inbox/actions/workflows/ci.yml/badge.svg)](https://github.com/osho-m/ai-knowledge-inbox/actions/workflows/ci.yml)
+
 A deliberately small, production-shaped RAG application. Save notes or web pages, then ask questions against that saved content. Answers include the retrieved source passages so users can inspect the grounding.
 
 ## Run locally
 
-**Prerequisite:** Node.js 20+ (the URL fetcher uses the built-in `fetch` API).
+**Prerequisite:** Node.js 22+ (the URL fetcher uses the built-in `fetch` API).
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/osho-m/ai-knowledge-inbox.git
 cd ai-knowledge-inbox
 cp .env.example .env
 npm install
@@ -15,6 +17,13 @@ npm run dev
 ```
 
 Open http://127.0.0.1:5173. The API runs on http://localhost:3001. Local items and vectors are saved at `data/knowledge-inbox.json`.
+
+Tests and a production build (CI runs both on Node 22 and 24):
+
+```bash
+npm test
+npm run build
+```
 
 To use real semantic retrieval and generated answers, put an OpenAI key in `.env`:
 
