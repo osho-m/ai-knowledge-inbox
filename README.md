@@ -35,6 +35,22 @@ Without a key, the app remains usable in an explicit **demo mode**: it uses dete
 
 ## API
 
+### Quickstart
+
+With the development server running, save a note and query it straight away:
+
+```bash
+curl -X POST http://localhost:3001/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"type":"note","title":"Release plan","content":"The staged rollout begins Monday and has a rollback owner."}'
+
+curl -X POST http://localhost:3001/query \
+  -H "Content-Type: application/json" \
+  -d '{"question":"When does the staged rollout begin?"}'
+```
+
+The first request returns `201` once the note is indexed, so its content is immediately available to the second request.
+
 `POST /ingest`
 
 ```json
