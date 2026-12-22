@@ -104,3 +104,7 @@ server/src/ingest.ts URL extraction and indexing orchestration
 server/src/database.ts File-backed persistence and nearest-neighbor scoring
 server/src/index.ts  HTTP boundary, validation, logging, error mapping
 ```
+
+## License
+
+[MIT](LICENSE)
