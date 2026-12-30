@@ -15,3 +15,19 @@ test("chunkText retains overlap and all source words", () => {
   const chunks = chunkText(text, 5, 2);
   assert.deepEqual(chunks, ["word0 word1 word2 word3 word4", "word3 word4 word5 word6 word7", "word6 word7 word8 word9 word10", "word9 word10 word11"]);
 });
+
+test("rejects invalid chunk sizes and overlaps, including for empty text", () => {
+  for (const [size, overlap] of [
+    [0, 0], [-1, 0], [1.5, 0], [Number.NaN, 0], [Number.POSITIVE_INFINITY, 0],
+    [5, -1], [5, 1.5], [5, 5], [5, 6], [5, Number.NaN],
+  ]) {
+    assert.throws(() => chunkText("", size, overlap), RangeError);
+    assert.throws(() => chunkText("one two three four five six", size, overlap), RangeError);
+  }
+});
+
+test("allows zero overlap and an overlap one word smaller than the chunk", () => {
+  assert.deepEqual(chunkText("one two three", 2, 0), ["one two", "three"]);
+  assert.deepEqual(chunkText("one two three", 2, 1), ["one two", "two three"]);
+  assert.deepEqual(chunkText("  ", 2, 1), []);
+});
