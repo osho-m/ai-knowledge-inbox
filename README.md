@@ -4,7 +4,7 @@
 
 Save notes or web pages, ask a question and check the passages that came back. You can try the entire flow locally without an API key.
 
-![Workflow: Save a note or web page. Split its text into searchable passages. Answer a question with source passages](demo-workflow.gif)
+![Demo: Input: a saved note; Real chunking code splits it; Then: ask a question, read cited passages. Sources: Real output; Workflow illustration.](demo-workflow.gif)
 
 ## Run locally
 
